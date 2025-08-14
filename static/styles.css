@@ -1,0 +1,8 @@
+/* static/styles.css */
+.placeholder-thumb{
+  height: 180px;
+  background: repeating-linear-gradient(45deg, #f8f9fa, #f8f9fa 10px, #e9ecef 10px, #e9ecef 20px);
+  font-weight: 700;
+  color: #6c757d;
+}
+.card-footer{ background: #fff; }

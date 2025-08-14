@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+  <div class="row g-3">
+    <div class="col-md-4">
+      <div class="card shadow-sm">
+        <div class="card-body">
+          <div class="display-6">{{ cat_count }}</div>
+          <div class="text-muted">Categories</div>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card shadow-sm">
+        <div class="card-body">
+          <div class="display-6">{{ mat_count }}</div>
+          <div class="text-muted">Materials</div>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4 d-grid gap-2">
+      <a class="btn btn-primary" href="{{ url_for('admin_upload') }}">➕ Upload Material</a>
+      <a class="btn btn-outline-secondary" href="{{ url_for('admin_categories') }}">📂 Manage Categories</a>
+      <a class="btn btn-outline-secondary" href="{{ url_for('admin_materials') }}">📄 Manage Materials</a>
+    </div>
+  </div>
+{% endblock %}

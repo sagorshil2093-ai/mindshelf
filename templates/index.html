@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block content %}
+  <form class="row g-2 mb-3" action="{{ url_for('index') }}" method="get">
+    <div class="col-md-5">
+      <input name="q" class="form-control" placeholder="Search by title, author, description" value="{{ q or '' }}">
+    </div>
+    <div class="col-md-4">
+      <select name="category" class="form-select">
+        <option value="">All categories</option>
+        {% for c in categories %}
+          <option value="{{ c.slug }}" {% if selected_category == c.slug %}selected{% endif %}>{{ c.name }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="col-md-3 d-grid">
+      <button class="btn btn-primary">Search</button>
+    </div>
+  </form>
+
+  {% if not materials %}
+    <div class="alert alert-info">No materials found.</div>
+  {% endif %}
+
+  <div class="row row-cols-1 row-cols-md-3 g-3">
+    {% for m in materials %}
+      <div class="col">
+        <div class="card h-100 shadow-sm">
+          {% if m.thumb_path %}
+            <img src="{{ url_for('uploaded_file', filename=m.thumb_path) }}" class="card-img-top" alt="thumbnail">
+          {% else %}
+            <div class="placeholder-thumb d-flex align-items-center justify-content-center">PDF</div>
+          {% endif %}
+          <div class="card-body">
+            <h5 class="card-title">{{ m.title }}</h5>
+            <p class="card-text text-muted small mb-2">
+              {{ m.category_name or 'Uncategorized' }} • {{ m.author or 'Unknown' }}
+            </p>
+            <p class="card-text">{{ (m.description or '')[:120] }}{% if (m.description or '')|length > 120 %}...{% endif %}</p>
+          </div>
+          <div class="card-footer d-flex gap-2">
+            <a class="btn btn-sm btn-outline-primary" href="{{ url_for('material_detail', mid=m.id) }}">View</a>
+            <a class="btn btn-sm btn-primary" href="{{ url_for('download_material', mid=m.id) }}">Download</a>
+          </div>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+{% endblock %}
